@@ -11,10 +11,10 @@ A basic UNIX shell implementation written in C for educational purposes. Support
 |---------|---------|
 | Command execution (ls, date, mkdir, pwd, rm, echo, cat, touch, mv, rmdir) | ✅ |
 | Output redirection (`>`) | ✅ |
-| Ctrl+C (SIGINT) handling | ✅ (ignored in parent) |
+| Ctrl+C (SIGINT) handling | ✅  |
 | Command parsing with arguments | ✅ |
 | Timestamp prompt `[dd/mm hh:mm]#` | ✅ |
-| cd (directory change) | ⚠️ (doesn't persist) |
+| cd (directory change) | ⚠️ only in child |
 
 ## 🚀 Commands Supported
 
@@ -44,17 +44,6 @@ Hello
 
 [20/05 14:31]# exit
 (use Ctrl+D or Ctrl+C to exit)
-
-⚠️ Limitations
-cd changes directory in child process, does NOT affect parent shell
-
-No pipe (|) support
-
-No background execution (&)
-
-Commands are hardcoded (doesn't use PATH environment variable)
-
-Memory leak: input buffer not freed after each iteration
 
 🔜 Future Improvements
 Implement cd to persist in parent shell
