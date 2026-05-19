@@ -77,9 +77,15 @@ Tab completion
 Tested on Ubuntu WSL with commands:
 
 bash
+
 ls -la
+
 pwd
+
 echo "test"
+
 mkdir newfolder
+
 > output.txt
+
 cat output.txt
