@@ -1,6 +1,4 @@
-# Simplified Shell-Clone
-
-# Simple Shell (UCD Assignment 2)
+# Simple Shell-Clone
 
 A basic UNIX shell implementation written in C for educational purposes. Supports command execution, output redirection, and handles common Linux commands.
 
