@@ -1,37 +1,50 @@
 # Simple Shell-Clone
 
-A basic UNIX shell implementation written in C for educational purposes. Supports command execution, output redirection, and handles common Linux commands.
+*A basic UNIX shell implementation written in C for educational purposes.*
 
-## 👤 Author
-- **Me** 
+---
 
-## 📋 Features
+## Overview
+
+A lightweight command-line shell that demonstrates core operating systems concepts including process management, signal handling, and I/O redirection. Built from the ground up to understand how shells actually work.
+
+---
+
+## Features
 
 | Feature | Support |
 |---------|---------|
 | Command execution (ls, date, mkdir, pwd, rm, echo, cat, touch, mv, rmdir) | ✅ |
 | Output redirection (`>`) | ✅ |
-| Ctrl+C (SIGINT) handling | ✅  |
+| Ctrl+C (SIGINT) handling | ✅ |
 | Command parsing with arguments | ✅ |
 | Timestamp prompt `[dd/mm hh:mm]#` | ✅ |
-| cd (directory change) | ⚠️ only in child |
+| cd (directory change) | ⚠️ Child process only |
 
-## 🚀 Commands Supported
+---
 
-``bash
-ls [-options] [path]
-date
-mkdir directory
-pwd
-rm file
-cd directory      # child only - won't persist
-echo text
-cat file
-touch file
-mv source dest
-rmdir directory
+## Commands
+
+```bash
+ls [-options] [path]   # List directory contents
+date                   # Display current date/time
+mkdir directory        # Create new directory
+pwd                    # Print working directory
+rm file                # Remove file
+cd directory           # Change directory (child only)
+echo text              # Display text
+cat file               # Display file contents
+touch file             # Create empty file
+mv source dest         # Move/rename file
+rmdir directory        # Remove empty directory
+exit                   # Exit shell (Ctrl+D or Ctrl+C)
+```
+
+---
 
 ## Example Session
+
+```bash
 [20/05 14:30]# ls -l
 total 48
 -rwxr-xr-x 1 tirea tirea 24056 May 20 14:30 myshell
@@ -43,36 +56,53 @@ total 48
 Hello
 
 [20/05 14:31]# exit
-(use Ctrl+D or Ctrl+C to exit)
+```
 
-🔜 Future Improvements
-Implement cd to persist in parent shell
+---
 
-Add pipe support for command chaining
+## Installation
 
-Use execvp with PATH lookup (remove hardcoded commands)
+### Prerequisites
+- C compiler (gcc)
+- Linux/Unix environment (or WSL)
 
-Fix memory leaks
+### Build
 
-Add background process support (&)
+```bash
+git clone https://github.com/TireJoye9/simple-shell-clone.git
+cd simple-shell-clone
+gcc -o myshell main.c -Wall -Wextra
+./myshell
+```
 
-Add command history
+---
 
-Tab completion
+## Project Structure
 
-🧪 Testing
-Tested on Ubuntu WSL with commands:
+```
+simple-shell-clone/
+├── main.c      # Core shell implementation
+└── README.md   # Documentation
+```
 
-bash
+---
 
-ls -la
+## Technical Highlights
 
-pwd
+- **Process Management**: Uses `fork()` and `exec()` to launch commands in child processes
+- **Signal Handling**: Implements custom SIGINT handler for graceful Ctrl+C behavior
+- **I/O Redirection**: Supports output redirection using `dup2()` and file descriptors
+- **Command Parsing**: Tokenizes user input into command and arguments
+- **Error Handling**: Provides meaningful error messages for invalid commands
 
-echo "test"
+---
 
-mkdir newfolder
 
-> output.txt
+## Author
 
-cat output.txt
+**Tire Aruwajoye**  
+[GitHub](https://github.com/TireJoye9)
+
+---
+
+*Last Updated: September 2026*
